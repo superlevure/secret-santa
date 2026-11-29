@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Père Noël Secret</title>
+  <meta name="description" content="Choisis ton prénom pour découvrir à qui tu offres un cadeau.">
+  <meta property="og:title" content="Père Noël Secret">
+  <meta property="og:description" content="Choisis ton prénom pour découvrir à qui tu offres un cadeau.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#173b2f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caprasimo&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="masthead">
+      <h1 class="title">Père Noël Secret</h1>
+    </header>
+
+    <noscript>
+      <p class="lede">Ce site a besoin de JavaScript pour fonctionner. Active-le dans ton navigateur, puis recharge la page.</p>
+    </noscript>
+
+    <!-- Participant page: opened from the shared link -->
+    <section id="participant-view" class="participant" hidden>
+      <p class="lede">Choisis ton prénom pour découvrir à qui tu offres un cadeau.</p>
+
+      <div class="tag-wrap">
+        <svg class="tag-string" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="tag-string-base" d="M30 100 C 30 70, 12 45, 22 0" />
+          <path class="tag-string-twist" d="M30 100 C 30 70, 12 45, 22 0" />
+        </svg>
+        <div class="tag" id="tag">
+          <div class="tag-face tag-front" id="tag-front">
+            <span class="tag-hole" aria-hidden="true"></span>
+            <label class="tag-label" for="giver-select">De&#8239;:</label>
+            <select class="tag-select" id="giver-select" required>
+              <option value="">ton prénom…</option>
+            </select>
+            <div class="confirm" id="confirm" hidden>
+              <p id="confirm-question"></p>
+              <button type="button" class="button button-primary" id="reveal-button">Découvrir 🎁</button>
+            </div>
+          </div>
+          <div class="tag-face tag-back" id="tag-back" aria-live="polite">
+            <span class="tag-hole" aria-hidden="true"></span>
+            <p class="tag-label">Pour&#8239;:</p>
+            <p class="tag-name" id="receiver-name"></p>
+            <p class="tag-note">Garde le secret jusqu’à l’échange des cadeaux&#8239;!</p>
+            <button type="button" class="button button-ink" id="hide-button">Masquer</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer"><a href="./">Organiser un autre tirage</a></p>
+    </section>
+
+    <!-- Participant page when the link is damaged -->
+    <section id="broken-link-view" class="broken-link" hidden>
+      <p class="lede">Ce lien est incomplet. Demande à la personne qui a organisé le tirage de te le renvoyer en entier.</p>
+      <p class="footer"><a href="./">Organiser un nouveau tirage</a></p>
+    </section>
+
+    <!-- Organizer page: the bare address -->
+    <section id="organizer-view" class="organizer" hidden>
+      <p class="lede">Ajoute les prénoms, indique qui ne doit pas tomber sur qui, puis envoie le lien à la famille. Chacun y découvrira à qui il offre un cadeau, sans voir le tirage des autres.</p>
+
+      <section class="step" aria-labelledby="participants-title">
+        <h2 class="step-title" id="participants-title"><span class="step-number">1</span> Participants</h2>
+        <form class="inline-form" id="participant-form" novalidate>
+          <label class="visually-hidden" for="participant-input">Prénom</label>
+          <input class="field" id="participant-input" type="text" placeholder="Prénom" autocomplete="off" autocapitalize="words" maxlength="40">
+          <button type="submit" class="button button-secondary">Ajouter</button>
+        </form>
+        <p class="form-error" id="participant-error" role="alert" hidden></p>
+        <ul class="name-tags" id="participant-list"></ul>
+        <p class="empty" id="participant-empty"></p>
+      </section>
+
+      <section class="step" aria-labelledby="exclusions-title">
+        <h2 class="step-title" id="exclusions-title"><span class="step-number">2</span> Exclusions</h2>
+        <p class="hint">Pour éviter qu’une personne tombe sur une autre, par exemple dans un couple.</p>
+        <form class="exclusion-form" id="exclusion-form" novalidate>
+          <div class="exclusion-pair">
+            <select class="field" id="exclusion-from" aria-label="Personne qui offre"></select>
+            <span class="exclusion-connector">ne doit pas offrir à</span>
+            <select class="field" id="exclusion-to" aria-label="Personne qui reçoit"></select>
+          </div>
+          <div class="exclusion-actions">
+            <label class="checkbox"><input type="checkbox" id="exclusion-both" checked> Dans les deux sens</label>
+            <button type="submit" class="button button-secondary">Ajouter l’exclusion</button>
+          </div>
+        </form>
+        <p class="form-error" id="exclusion-error" role="alert" hidden></p>
+        <ul class="exclusion-list" id="exclusion-list"></ul>
+        <p class="empty" id="exclusion-empty"></p>
+      </section>
+
+      <section class="step" aria-labelledby="draw-title">
+        <h2 class="step-title" id="draw-title"><span class="step-number">3</span> Tirage</h2>
+        <button type="button" class="button button-primary button-large" id="draw-button">Lancer le tirage</button>
+        <p class="form-error" id="draw-error" role="alert" hidden></p>
+
+        <div class="draw-result" id="draw-result" hidden>
+          <p class="stale-warning" id="stale-warning" hidden>Les participants ou les exclusions ont changé depuis ce tirage. Relance le tirage pour en tenir compte.</p>
+          <p class="draw-result-intro">Le tirage est prêt. Envoie ce lien à toute la famille&#8239;: chacun choisira son prénom pour découvrir à qui il offre un cadeau.</p>
+          <label class="visually-hidden" for="share-link">Lien du tirage</label>
+          <input class="field share-link" id="share-link" type="text" readonly>
+          <div class="link-actions">
+            <button type="button" class="button button-primary" id="copy-button">Copier le lien</button>
+            <button type="button" class="button button-secondary" id="share-button" hidden>Partager</button>
+          </div>
+          <p class="visually-hidden" id="copy-status" role="status"></p>
+          <p class="hint">Si tu relances le tirage, tu obtiens un nouveau lien. L’ancien fonctionne toujours&#8239;: n’envoie que le dernier.</p>
+        </div>
+      </section>
+
+      <p class="footer">Les participants et les exclusions sont enregistrés dans ce navigateur.</p>
+    </section>
+  </main>
+</body>
+</html>

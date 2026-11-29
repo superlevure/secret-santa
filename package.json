@@ -1,0 +1,9 @@
+{
+  "name": "pere-noel-secret",
+  "private": true,
+  "description": "Tirage au sort du Père Noël Secret, hébergé sur GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
